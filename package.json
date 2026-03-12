@@ -1,0 +1,13 @@
+{
+  "name": "droughtpredictionagent",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "..\\.venv\\Scripts\\python.exe -m uvicorn backend.app:app --reload --port 8010",
+    "dev:frontend": "npm --prefix Frontend/my-project run dev",
+    "build": "npm --prefix Frontend/my-project run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

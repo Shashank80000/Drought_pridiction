@@ -1,0 +1,1792 @@
+﻿{
+    "@context":  {
+                     "@language":  "en",
+                     "@vocab":  "https://schema.org/",
+                     "citeAs":  "cr:citeAs",
+                     "column":  "cr:column",
+                     "conformsTo":  "dct:conformsTo",
+                     "cr":  "http://mlcommons.org/croissant/",
+                     "data":  {
+                                  "@id":  "cr:data",
+                                  "@type":  "@json"
+                              },
+                     "dataBiases":  "cr:dataBiases",
+                     "dataCollection":  "cr:dataCollection",
+                     "dataType":  {
+                                      "@id":  "cr:dataType",
+                                      "@type":  "@vocab"
+                                  },
+                     "dct":  "http://purl.org/dc/terms/",
+                     "extract":  "cr:extract",
+                     "field":  "cr:field",
+                     "fileProperty":  "cr:fileProperty",
+                     "fileObject":  "cr:fileObject",
+                     "fileSet":  "cr:fileSet",
+                     "format":  "cr:format",
+                     "includes":  "cr:includes",
+                     "isEnumeration":  "cr:isEnumeration",
+                     "jsonPath":  "cr:jsonPath",
+                     "key":  "cr:key",
+                     "md5":  "cr:md5",
+                     "parentField":  "cr:parentField",
+                     "path":  "cr:path",
+                     "personalSensitiveInformation":  "cr:personalSensitiveInformation",
+                     "recordSet":  "cr:recordSet",
+                     "references":  "cr:references",
+                     "regex":  "cr:regex",
+                     "repeated":  "cr:repeated",
+                     "replace":  "cr:replace",
+                     "sc":  "https://schema.org/",
+                     "separator":  "cr:separator",
+                     "source":  "cr:source",
+                     "subField":  "cr:subField",
+                     "transform":  "cr:transform",
+                     "wd":  "https://www.wikidata.org/wiki/"
+                 },
+    "alternateName":  "Predicting continental US drought levels using meteorological \u0026 soil data.",
+    "conformsTo":  "http://mlcommons.org/croissant/1.0",
+    "license":  {
+                    "@type":  "sc:CreativeWork",
+                    "name":  "CC0: Public Domain",
+                    "url":  "https://creativecommons.org/publicdomain/zero/1.0/"
+                },
+    "distribution":  [
+                         {
+                             "contentUrl":  "https://www.kaggle.com/api/v1/datasets/download/cdminix/us-drought-meteorological-data?datasetVersionNumber=5",
+                             "contentSize":  "901.027 MB",
+                             "md5":  "+idJM2VlOSPSrFgyoaZAEg==",
+                             "encodingFormat":  "application/zip",
+                             "@id":  "archive.zip",
+                             "@type":  "cr:FileObject",
+                             "name":  "archive.zip",
+                             "description":  "Archive containing all the contents of the Predict Droughts using Weather \u0026 Soil Data dataset"
+                         },
+                         {
+                             "contentUrl":  "soil_data.csv",
+                             "containedIn":  {
+                                                 "@id":  "archive.zip"
+                                             },
+                             "encodingFormat":  "text/csv",
+                             "@id":  "soil_data.csv_fileobject",
+                             "@type":  "cr:FileObject",
+                             "name":  "soil_data.csv",
+                             "description":  "Non-timeseries information on each county derived from the [harmonized world soil database](http://www.fao.org/soils-portal/data-hub/soil-maps-and-databases/harmonized-world-soil-database-v12/en).\n"
+                         },
+                         {
+                             "contentUrl":  "test_timeseries/test_timeseries.csv",
+                             "containedIn":  {
+                                                 "@id":  "archive.zip"
+                                             },
+                             "encodingFormat":  "text/csv",
+                             "@id":  "test_timeseries.csv_fileobject",
+                             "@type":  "cr:FileObject",
+                             "name":  "test_timeseries.csv",
+                             "description":  "Contains weather data and drought information for the years 2019 and 2020. The target variable is score, for which only weekly data is available."
+                         },
+                         {
+                             "contentUrl":  "train_timeseries/train_timeseries.csv",
+                             "containedIn":  {
+                                                 "@id":  "archive.zip"
+                                             },
+                             "encodingFormat":  "text/csv",
+                             "@id":  "train_timeseries.csv_fileobject",
+                             "@type":  "cr:FileObject",
+                             "name":  "train_timeseries.csv",
+                             "description":  "Contains weather data and drought information for the years 2000 to and incl. 2016. The target variable is score, for which only weekly data is available."
+                         },
+                         {
+                             "contentUrl":  "validation_timeseries/validation_timeseries.csv",
+                             "containedIn":  {
+                                                 "@id":  "archive.zip"
+                                             },
+                             "encodingFormat":  "text/csv",
+                             "@id":  "validation_timeseries.csv_fileobject",
+                             "@type":  "cr:FileObject",
+                             "name":  "validation_timeseries.csv",
+                             "description":  "Contains weather data and drought information for the years 2017 and 2018. The target variable is score, for which only weekly data is available."
+                         }
+                     ],
+    "recordSet":  [
+                      {
+                          "field":  [
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "fips"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/fips",
+                                            "@type":  "cr:Field",
+                                            "name":  "fips",
+                                            "description":  "US county FIPS code. see: https://www.nrcs.usda.gov/wps/portal/nrcs/detail/national/home/?cid=nrcs143_013697"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Text"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "lat"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/lat",
+                                            "@type":  "cr:Field",
+                                            "name":  "lat",
+                                            "description":  "Latitude"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Text"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "lon"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/lon",
+                                            "@type":  "cr:Field",
+                                            "name":  "lon",
+                                            "description":  "Longitude"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "elevation"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/elevation",
+                                            "@type":  "cr:Field",
+                                            "name":  "elevation",
+                                            "description":  "Median elevation (meters)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope1"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope1",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope1",
+                                            "description":  "0 % ≤ slope ≤ 0.5 % "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope2"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope2",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope2",
+                                            "description":  "0.5 % ≤ slope ≤ 2 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope3"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope3",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope3",
+                                            "description":  "2 % ≤ slope ≤ 5 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope4"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope4",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope4",
+                                            "description":  "5 % ≤ slope ≤ 10 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope5"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope5",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope5",
+                                            "description":  "10 % ≤ slope ≤ 15 % "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope6"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope6",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope6",
+                                            "description":  "15 % ≤ slope ≤ 30 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope7"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope7",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope7",
+                                            "description":  "30 % ≤ slope ≤ 45 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "slope8"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/slope8",
+                                            "@type":  "cr:Field",
+                                            "name":  "slope8",
+                                            "description":  "Slope \u003e 45 %"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "aspectN"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/aspectN",
+                                            "@type":  "cr:Field",
+                                            "name":  "aspectN",
+                                            "description":  "North: 0˚\u003c aspect ≤45˚ or\n315˚\u003c aspect ≤360˚"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "aspectE"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/aspectE",
+                                            "@type":  "cr:Field",
+                                            "name":  "aspectE",
+                                            "description":  "East: 45˚ \u003c aspect ≤ 135˚ "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "aspectS"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/aspectS",
+                                            "@type":  "cr:Field",
+                                            "name":  "aspectS",
+                                            "description":  "South: 135˚ \u003c aspect ≤ 225˚ "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "aspectW"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/aspectW",
+                                            "@type":  "cr:Field",
+                                            "name":  "aspectW",
+                                            "description":  "West: 225˚ \u003c aspect ≤ 315˚ "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "aspectUnknown"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/aspectUnknown",
+                                            "@type":  "cr:Field",
+                                            "name":  "aspectUnknown",
+                                            "description":  "Undefined: Slope aspect undefined; this value is used for grids where slope gradient is undefined or slope gradient is less than 2%."
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WAT_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/WAT_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "WAT_LAND",
+                                            "description":  "mapped water bodies"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "NVG_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/NVG_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "NVG_LAND",
+                                            "description":  "barren/very sparsely vegetated land "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "URB_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/URB_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "URB_LAND",
+                                            "description":  "built-up land (residential and infrastructure) "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "GRS_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/GRS_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "GRS_LAND",
+                                            "description":  "grass/scrub/woodland"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "FOR_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/FOR_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "FOR_LAND",
+                                            "description":  "forest land, calibrated to FRA2000 land statistics"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "CULTRF_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/CULTRF_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "CULTRF_LAND",
+                                            "description":  ""
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "CULTIR_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/CULTIR_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "CULTIR_LAND",
+                                            "description":  "irrigated cultivated land, according to GMIA 4.0"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "CULT_LAND"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/CULT_LAND",
+                                            "@type":  "cr:Field",
+                                            "name":  "CULT_LAND",
+                                            "description":  "total cultivated land "
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ1"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ1",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ1",
+                                            "description":  "Nutrient availability"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ2"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ2",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ2",
+                                            "description":  "Nutrient retention capacity"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ3"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ3",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ3",
+                                            "description":  "Rooting conditions"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ4"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ4",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ4",
+                                            "description":  " \t\n\nOxygen availability to roots"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ5"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ5",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ5",
+                                            "description":  "Excess salts."
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ6"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ6",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ6",
+                                            "description":  "Toxicity"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "soil_data.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "SQ7"
+                                                                       }
+                                                       },
+                                            "@id":  "soil_data.csv/SQ7",
+                                            "@type":  "cr:Field",
+                                            "name":  "SQ7",
+                                            "description":  "Workability (constraining field management)"
+                                        }
+                                    ],
+                          "@id":  "soil_data.csv",
+                          "@type":  "cr:RecordSet",
+                          "name":  "soil_data.csv",
+                          "description":  "Non-timeseries information on each county derived from the [harmonized world soil database](http://www.fao.org/soils-portal/data-hub/soil-maps-and-databases/harmonized-world-soil-database-v12/en).\n"
+                      },
+                      {
+                          "field":  [
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "fips"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/fips",
+                                            "@type":  "cr:Field",
+                                            "name":  "fips",
+                                            "description":  "US county FIPS code. see: https://www.nrcs.usda.gov/wps/portal/nrcs/detail/national/home/?cid=nrcs143_013697"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Date"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "date"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/date",
+                                            "@type":  "cr:Field",
+                                            "name":  "date",
+                                            "description":  "observation date"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PRECTOT"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/PRECTOT",
+                                            "@type":  "cr:Field",
+                                            "name":  "PRECTOT",
+                                            "description":  "Precipitation (mm day-1)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PS"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/PS",
+                                            "@type":  "cr:Field",
+                                            "name":  "PS",
+                                            "description":  "Surface Pressure (kPa)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "QV2M"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/QV2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "QV2M",
+                                            "description":  "Specific Humidity at 2 Meters (g/kg)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M",
+                                            "description":  "Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MDEW"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2MDEW",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MDEW",
+                                            "description":  "Dew/Frost Point at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MWET"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2MWET",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MWET",
+                                            "description":  "Wet Bulb Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MAX",
+                                            "description":  "Maximum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MIN",
+                                            "description":  "Minimum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/T2M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_RANGE",
+                                            "description":  "Temperature Range at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "TS"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/TS",
+                                            "@type":  "cr:Field",
+                                            "name":  "TS",
+                                            "description":  "Earth Skin Temperature (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS10M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M",
+                                            "description":  "Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS10M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MAX",
+                                            "description":  "Maximum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS10M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MIN",
+                                            "description":  "Minimum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS10M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_RANGE",
+                                            "description":  "Wind Speed Range at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS50M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M",
+                                            "description":  "Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS50M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MAX",
+                                            "description":  "Maximum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS50M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MIN",
+                                            "description":  "Minimum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/WS50M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_RANGE",
+                                            "description":  "Wind Speed Range at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "test_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "score"
+                                                                       }
+                                                       },
+                                            "@id":  "test_timeseries.csv/score",
+                                            "@type":  "cr:Field",
+                                            "name":  "score",
+                                            "description":  "Measure of drought ranging from 0 (no drought) to 5 (D4, see description)."
+                                        }
+                                    ],
+                          "@id":  "test_timeseries.csv",
+                          "@type":  "cr:RecordSet",
+                          "name":  "test_timeseries.csv",
+                          "description":  "Contains weather data and drought information for the years 2019 and 2020. The target variable is score, for which only weekly data is available."
+                      },
+                      {
+                          "field":  [
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "fips"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/fips",
+                                            "@type":  "cr:Field",
+                                            "name":  "fips",
+                                            "description":  "US county FIPS code. see: https://www.nrcs.usda.gov/wps/portal/nrcs/detail/national/home/?cid=nrcs143_013697"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Date"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "date"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/date",
+                                            "@type":  "cr:Field",
+                                            "name":  "date",
+                                            "description":  "observation date"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PRECTOT"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/PRECTOT",
+                                            "@type":  "cr:Field",
+                                            "name":  "PRECTOT",
+                                            "description":  "Precipitation (mm day-1)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PS"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/PS",
+                                            "@type":  "cr:Field",
+                                            "name":  "PS",
+                                            "description":  "Surface Pressure (kPa)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "QV2M"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/QV2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "QV2M",
+                                            "description":  "Specific Humidity at 2 Meters (g/kg)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M",
+                                            "description":  "Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MDEW"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2MDEW",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MDEW",
+                                            "description":  "Dew/Frost Point at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MWET"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2MWET",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MWET",
+                                            "description":  "Wet Bulb Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MAX",
+                                            "description":  "Maximum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MIN",
+                                            "description":  "Minimum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/T2M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_RANGE",
+                                            "description":  "Temperature Range at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "TS"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/TS",
+                                            "@type":  "cr:Field",
+                                            "name":  "TS",
+                                            "description":  "Earth Skin Temperature (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS10M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M",
+                                            "description":  "Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS10M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MAX",
+                                            "description":  "Maximum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS10M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MIN",
+                                            "description":  "Minimum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS10M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_RANGE",
+                                            "description":  "Wind Speed Range at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS50M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M",
+                                            "description":  "Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS50M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MAX",
+                                            "description":  "Maximum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS50M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MIN",
+                                            "description":  "Minimum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/WS50M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_RANGE",
+                                            "description":  "Wind Speed Range at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "train_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "score"
+                                                                       }
+                                                       },
+                                            "@id":  "train_timeseries.csv/score",
+                                            "@type":  "cr:Field",
+                                            "name":  "score",
+                                            "description":  "Measure of drought ranging from 0 (no drought) to 5 (D4, see description)."
+                                        }
+                                    ],
+                          "@id":  "train_timeseries.csv",
+                          "@type":  "cr:RecordSet",
+                          "name":  "train_timeseries.csv",
+                          "description":  "Contains weather data and drought information for the years 2000 to and incl. 2016. The target variable is score, for which only weekly data is available."
+                      },
+                      {
+                          "field":  [
+                                        {
+                                            "dataType":  [
+                                                             "sc:Integer"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "fips"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/fips",
+                                            "@type":  "cr:Field",
+                                            "name":  "fips",
+                                            "description":  "US county FIPS code. see: https://www.nrcs.usda.gov/wps/portal/nrcs/detail/national/home/?cid=nrcs143_013697"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Date"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "date"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/date",
+                                            "@type":  "cr:Field",
+                                            "name":  "date",
+                                            "description":  "observation date"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PRECTOT"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/PRECTOT",
+                                            "@type":  "cr:Field",
+                                            "name":  "PRECTOT",
+                                            "description":  "Precipitation (mm day-1)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "PS"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/PS",
+                                            "@type":  "cr:Field",
+                                            "name":  "PS",
+                                            "description":  "Surface Pressure (kPa)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "QV2M"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/QV2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "QV2M",
+                                            "description":  "Specific Humidity at 2 Meters (g/kg)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2M",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M",
+                                            "description":  "Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MDEW"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2MDEW",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MDEW",
+                                            "description":  "Dew/Frost Point at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2MWET"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2MWET",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2MWET",
+                                            "description":  "Wet Bulb Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MAX",
+                                            "description":  "Maximum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_MIN",
+                                            "description":  "Minimum Temperature at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "T2M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/T2M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "T2M_RANGE",
+                                            "description":  "Temperature Range at 2 Meters (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "TS"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/TS",
+                                            "@type":  "cr:Field",
+                                            "name":  "TS",
+                                            "description":  "Earth Skin Temperature (C)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS10M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M",
+                                            "description":  "Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS10M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MAX",
+                                            "description":  "Maximum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS10M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_MIN",
+                                            "description":  "Minimum Wind Speed at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS10M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS10M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS10M_RANGE",
+                                            "description":  "Wind Speed Range at 10 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS50M",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M",
+                                            "description":  "Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MAX"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS50M_MAX",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MAX",
+                                            "description":  "Maximum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_MIN"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS50M_MIN",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_MIN",
+                                            "description":  "Minimum Wind Speed at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "WS50M_RANGE"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/WS50M_RANGE",
+                                            "@type":  "cr:Field",
+                                            "name":  "WS50M_RANGE",
+                                            "description":  "Wind Speed Range at 50 Meters (m/s)"
+                                        },
+                                        {
+                                            "dataType":  [
+                                                             "sc:Float"
+                                                         ],
+                                            "source":  {
+                                                           "fileObject":  {
+                                                                              "@id":  "validation_timeseries.csv_fileobject"
+                                                                          },
+                                                           "extract":  {
+                                                                           "column":  "score"
+                                                                       }
+                                                       },
+                                            "@id":  "validation_timeseries.csv/score",
+                                            "@type":  "cr:Field",
+                                            "name":  "score",
+                                            "description":  "Measure of drought ranging from 0 (no drought) to 5 (D4, see description)."
+                                        }
+                                    ],
+                          "@id":  "validation_timeseries.csv",
+                          "@type":  "cr:RecordSet",
+                          "name":  "validation_timeseries.csv",
+                          "description":  "Contains weather data and drought information for the years 2017 and 2018. The target variable is score, for which only weekly data is available."
+                      }
+                  ],
+    "version":  5,
+    "keywords":  [
+                     "subject \u003e earth and nature \u003e environment \u003e weather and climate",
+                     "technique \u003e time series analysis",
+                     "data type \u003e tabular",
+                     "task \u003e multiclass classification",
+                     "task \u003e classification",
+                     "subject \u003e earth and nature \u003e earth science"
+                 ],
+    "isAccessibleForFree":  true,
+    "includedInDataCatalog":  {
+                                  "@type":  "sc:DataCatalog",
+                                  "name":  "Kaggle",
+                                  "url":  "https://www.kaggle.com"
+                              },
+    "creator":  {
+                    "@type":  "sc:Person",
+                    "name":  "Christoph Minixhofer",
+                    "url":  "/cdminix",
+                    "image":  "https://storage.googleapis.com/kaggle-avatars/thumbnails/2055480-kg.jpg"
+                },
+    "publisher":  {
+                      "@type":  "sc:Organization",
+                      "name":  "Kaggle",
+                      "url":  "https://www.kaggle.com/organizations/kaggle",
+                      "image":  "https://storage.googleapis.com/kaggle-organizations/4/thumbnail.png"
+                  },
+    "thumbnailUrl":  "https://storage.googleapis.com/kaggle-datasets-images/1108326/1862437/c971549d5f259d17644cd3837a3531ad/dataset-card.PNG?t=2021-01-20-12-45-37",
+    "dateModified":  "2021-03-03T19:38:35.597",
+    "datePublished":  "2021-01-20T12:33:41.417",
+    "@type":  "sc:Dataset",
+    "name":  "Predict Droughts using Weather \u0026 Soil Data",
+    "url":  "https://www.kaggle.com/datasets/cdminix/us-drought-meteorological-data/versions/5",
+    "description":  "**Update (14/12/21)**: Kaggle Tasks are being deprecated, so I moved the current results on this dataset here:\n\n| User | *Model/Notebook* | Macro F1 Mean | MAE Mean |\n| ----- | ----- | --------- | ---------- |\n| @cdminix | [LSTM Baseline](https://www.kaggle.com/cdminix/lstm-baseline) | 0.639 | 0.277 |\n| @epistoteles | [Ridge Regression (default features)](https://github.com/Epistoteles/predicting-drought) | 0.579 | 0.255 |\n| @epistoteles | [Ridge Regression (MiniROCKET features)](https://github.com/Epistoteles/predicting-drought) | 0.444 | 0.372 |\n\n\u0026gt; **On NaN values**: The drought scores are available weekly while the meteorological data points are available daily. To make using previous drought scores for prediction easier (e.g. by interpolating), I merged them into one file and set the drought scores to NaN were not available.\n\n### Context\n\nThe [US drought monitor](https://droughtmonitor.unl.edu/) is a measure of drought across the US manually created by experts using a wide range of data.\nThis datasets\u0027 aim is to help investigate if droughts could be predicted using only meteorological data, potentially leading to generalization of US predictions to other areas of the world.\n\n### Content\n\nThis is a classification dataset over six levels of drought, which is no drought (None in the dataset), and five drought levels shown below.\nEach entry is a drought level at a specific point in time in a specific US county, accompanied by the last **90 days of 18 meteorological indicators** shown in the bottom of this description.\n\u003cimg src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F2055480%2Ff5ad8544ab11d043972fb9209a874dd3%2Flevels.PNG?generation=1611148560535086\u0026alt=media\" alt=\"drought levels\"\u003e\n(image source: https://droughtmonitor.unl.edu)\n\nTo avoid data leakage, the data has been split into the following subsets.\n| Split | Year Range (inclusive) | Percentage (approximate) |\n| --- | --- | --- |\n| Train | 2000-2009 | 47% |\n| Validation | 2010-2011 | 10% |\n| Test | 2012-2020 | 43% |\n\n\n### Dataset Imbalance\n\nThe dataset is imbalanced, as can be seen in the following graph.\n![dataset imbalance](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F2055480%2F9b1753b67845d5e6fe81156350db5191%2Fimbalance.png?generation=1611149199770814\u0026alt=media)\n\n### Acknowledgements\n\nThis dataset would not exist without the open data offered by the [NASA POWER Project](https://power.larc.nasa.gov/) and the [authors of the US Drought Monitor](https://droughtmonitor.unl.edu/About/ContactUs.aspx).\n- These data were obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Science Program.\n- The U.S. Drought Monitor is produced through a partnership between the National Drought Mitigation Center at the University of Nebraska-Lincoln, the United States Department of Agriculture, and the National Oceanic and Atmospheric Administration.\n- This dataset utilizes the Harmonized World Soil Database by Fischer, G., F. Nachtergaele, S. Prieler, H.T. van Velthuizen, L. Verelst, D. Wiberg, 2008. Global Agro-ecological Zones Assessment for Agriculture (GAEZ 2008). IIASA, Laxenburg, Austria and FAO, Rome, Italy.\n\n### Meteorological Indicators\n| Indicator | Description |\n | --- | --- |\n | WS10M_MIN      | Minimum Wind Speed at 10 Meters (m/s) |\n | QV2M           | Specific Humidity at 2 Meters (g/kg) |\n | T2M_RANGE      | Temperature Range at 2 Meters (C) |\n |WS10M          | Wind Speed at 10 Meters (m/s) |\n |T2M            | Temperature at 2 Meters (C) |\n |WS50M_MIN      | Minimum Wind Speed at 50 Meters (m/s) | \n |T2M_MAX        | Maximum Temperature at 2 Meters (C) |\n |WS50M          | Wind Speed at 50 Meters (m/s) |\n |TS             | Earth Skin Temperature (C) |\n |WS50M_RANGE    | Wind Speed Range at 50 Meters (m/s) | \n |WS50M_MAX      | Maximum Wind Speed at 50 Meters (m/s) | \n |WS10M_MAX      | Maximum Wind Speed at 10 Meters (m/s) |\n |WS10M_RANGE    | Wind Speed Range at 10 Meters (m/s) |\n |PS             | Surface Pressure (kPa) |\n |T2MDEW         | Dew/Frost Point at 2 Meters (C) |\n |T2M_MIN        | Minimum Temperature at 2 Meters (C) |\n |T2MWET         | Wet Bulb Temperature at 2 Meters (C) |\n |PRECTOT        | Precipitation (mm day-1) |\n\n### Previous Updates\n\n**Update (23/07/21)**: The [prediction task](https://www.kaggle.com/cdminix/us-drought-meteorological-data/tasks?taskId=3422) is now finalised. The [starter]((https://www.kaggle.com/cdminix/starter-us-drought-meteorological-data) and [baseline](https://www.kaggle.com/cdminix/lstm-baseline) notebooks have been updated. We now use a 180-day window of past data for predictions, and include previous drought values, static data, and meteorological data from the year prior. We also now evaluate on 6 future weeks of predictions. While the baseline model is still very simple, it performs much better using this additional input data.\n\n**Update (03/03/21)**: the new version adds features from the [harmonized world soil database](http://www.fao.org/soils-portal/data-hub/soil-maps-and-databases/harmonized-world-soil-database-v12/en/)."
+}
