@@ -18,6 +18,9 @@ function Navbar() {
 				<li>
 					<NavLink to="/about">About</NavLink>
 				</li>
+				<li>
+					<NavLink to="/calculator">Calculator</NavLink>
+				</li>
 			</ul>
 
 			<button className="btn btn-ghost nav-btn" type="button">Sign In</button>
